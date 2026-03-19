@@ -3,7 +3,7 @@
    ⚠️  PASTE YOUR hf_... TOKEN BELOW
 ══════════════════════════════════════ */
 
-const HF_TOKEN = "paste_your_hf_token_here"; // 👈 PASTE YOUR hf_... KEY HERE
+const HF_TOKEN = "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"; // 👈 PASTE YOUR hf_... KEY HERE
 
 // ── APIs ──
 const HF_API = "https://api-inference.huggingface.co/models/";
