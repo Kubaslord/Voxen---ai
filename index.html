@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+  <title>VOXEN AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-inner">
+    <div class="splash-logo">VOXEN AI</div>
+    <div class="splash-tag">Your Personal Creative Studio</div>
+    <div class="splash-ring"></div>
+  </div>
+</div>
+
+<div class="glow ga"></div>
+<div class="glow gb"></div>
+
+<div class="wrap" id="appWrap" style="display:none;">
+
+  <!-- MOBILE HEADER -->
+  <header>
+    <div class="logo">VOXEN AI</div>
+    <div class="hdr-r">
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <span class="pill">Studio</span>
+      <div class="av">VX</div>
+    </div>
+  </header>
+
+  <!-- DESKTOP SIDEBAR -->
+  <aside>
+    <div class="slogo">VOXEN AI</div>
+    <div class="sversion">v3 — Full Studio</div>
+
+    <span class="slabel">Create</span>
+    <div class="si on" data-page="chat" onclick="goPage('chat',this)"><div class="ic">💬</div>Chat</div>
+    <div class="si" data-page="image" onclick="goPage('image',this)"><div class="ic">🖼️</div>Image Gen</div>
+    <div class="si" data-page="i2i" onclick="goPage('i2i',this)"><div class="ic">🔄</div>Image Editor</div>
+    <div class="si" data-page="video" onclick="goPage('video',this)"><div class="ic">🎬</div>Video Gen</div>
+    <div class="si" data-page="voice" onclick="goPage('voice',this)"><div class="ic">🎙️</div>Voice Studio</div>
+
+    <div class="ssep"></div>
+    <span class="slabel">Tools</span>
+    <div class="si" data-page="builder" onclick="goPage('builder',this)"><div class="ic">🧠</div>Prompt Builder</div>
+    <div class="si" data-page="history" onclick="goPage('history',this)"><div class="ic">🕒</div>History</div>
+
+    <div class="ssep"></div>
+    <div class="si" onclick="showT('Settings coming soon')"><div class="ic">⚙️</div>Settings</div>
+
+    <div class="cr">
+      <h5>Free Plan — $0</h5>
+      <div class="crb"><div></div></div>
+      <p>Pollinations + Hugging Face</p>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- ══ CHAT ══ -->
+    <div id="pg-chat" class="page active">
+      <div class="pg-hero">
+        <h1 class="ptitle">VOXEN <span>Chat</span></h1>
+        <p class="psub">Your personal AI — smarter, no filter, always on</p>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg ai">
+            <div class="msg-avatar">VX</div>
+            <div class="msg-bubble">Hey! VOXEN Studio is ready 🔥 Chat, generate images, videos, clone your voice, build prompts — all free. What are we creating today?</div>
+          </div>
+        </div>
+        <div class="chat-input-wrap">
+          <div class="chat-input-box">
+            <button class="mic-btn" id="micBtn" onclick="toggleVoice()">🎤</button>
+            <textarea id="chatInput" placeholder="Ask anything... or tap 🎤 to speak" rows="1"
+              oninput="autoResize(this)" onkeydown="chatKey(event)"></textarea>
+            <button class="send-btn" onclick="sendChat()" id="sendBtn">➤</button>
+          </div>
+          <div class="voice-status" id="voiceStatus" style="display:none;">
+            <div class="voice-dot"></div><span>Listening... tap mic to stop</span>
+          </div>
+          <div class="chat-hints">
+            <span class="hint" onclick="setPrompt('What are the latest AI trends in 2025?')">🔍 AI trends</span>
+            <span class="hint" onclick="setPrompt('Write a viral TikTok script about relationships')">✍️ TikTok script</span>
+            <span class="hint" onclick="setPrompt('Explain this to me simply:')">🧠 Explain</span>
+            <span class="hint" onclick="setPrompt('Help me write a YouTube title for:')">🎬 YouTube title</span>
+            <span class="hint" onclick="exportChat()">📥 Export</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ IMAGE GEN ══ -->
+    <div id="pg-image" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Image <span>Generator</span></h1>
+        <p class="psub">Powered by FLUX — same engine as Midjourney, completely free</p>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-left">
+          <div class="card">
+            <span class="clabel">Your Prompt</span>
+            <div class="pwrap"><textarea id="imgPrompt" placeholder="Describe your image... e.g. 'A glowing skeleton in neon rain, cinematic, 4K ultra detailed'" rows="3"></textarea></div>
+            <span class="clabel">Quick Presets</span>
+            <div class="presets">
+              <span class="preset" onclick="applyPreset('imgPrompt','skeleton')">💀 Skeleton</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','portrait')">👤 Portrait</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','landscape')">🌄 Landscape</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','scifi')">🚀 Sci-Fi</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','anime')">🎌 Anime</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','horror')">👻 Horror</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','cinematic')">🎬 Cinematic</span>
+              <span class="preset" onclick="applyPreset('imgPrompt','urban')">🏙️ Urban</span>
+            </div>
+            <div class="chips">
+              <span class="chip" onclick="addTo('imgPrompt','cinematic lighting')">+ cinematic</span>
+              <span class="chip" onclick="addTo('imgPrompt','4K ultra detailed')">+ 4K</span>
+              <span class="chip" onclick="addTo('imgPrompt','dark moody')">+ dark moody</span>
+              <span class="chip" onclick="addTo('imgPrompt','neon glow')">+ neon glow</span>
+              <span class="chip" onclick="addTo('imgPrompt','photorealistic')">+ photorealistic</span>
+            </div>
+            <button class="enhance-btn" onclick="enhancePrompt('imgPrompt','img')">✨ Auto-Enhance Prompt</button>
+            <span class="clabel">Negative Prompt</span>
+            <div class="pwrap"><textarea id="imgNeg" placeholder="blurry, bad quality, watermark, ugly, deformed..." rows="2"></textarea></div>
+          </div>
+          <div class="gen-loading" id="imgLoading" style="display:none;"><div class="loader-ring"></div><p>Generating with FLUX...</p><small>10–20 seconds</small></div>
+          <div class="img-result" id="imgResult" style="display:none;">
+            <div class="img-fs-wrap" onclick="openFS('imgOut')">
+              <img id="imgOut" src="" alt="Generated"/><div class="fs-hint">🔍 Tap to zoom</div>
+            </div>
+            <div class="img-actions">
+              <button class="oab p" onclick="downloadImg()">⬇ Save</button>
+              <button class="oab" onclick="copyImg()">📋 Copy</button>
+              <button class="oab" onclick="useAsVidBase()">🎬 → Video</button>
+              <button class="oab" onclick="useForI2I()">🔄 → Edit</button>
+            </div>
+          </div>
+        </div>
+        <div class="card settings-card">
+          <div class="sg"><span class="clabel">Model</span><div class="g2">
+            <div class="sopt on" onclick="pick(this,'im')">FLUX</div>
+            <div class="sopt" onclick="pick(this,'im')">Turbo</div>
+            <div class="sopt" onclick="pick(this,'im')">3D</div>
+            <div class="sopt" onclick="pick(this,'im')">Anime</div>
+          </div></div>
+          <div class="sg"><span class="clabel">Ratio</span><div class="g2">
+            <div class="sopt on" onclick="pick(this,'ir')">1:1</div>
+            <div class="sopt" onclick="pick(this,'ir')">16:9</div>
+            <div class="sopt" onclick="pick(this,'ir')">9:16</div>
+            <div class="sopt" onclick="pick(this,'ir')">4:3</div>
+          </div></div>
+          <div class="sg">
+            <div class="srow"><span class="clabel">Quality</span><span class="sval" id="imgQual">High</span></div>
+            <input type="range" min="1" max="3" value="2" step="1" oninput="document.getElementById('imgQual').textContent=['','Standard','High','Ultra'][this.value]">
+          </div>
+          <div class="sg">
+            <div class="trow"><div class="tinf">Enhance faces<small>Better portrait quality</small></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+          <button class="gbtn" id="imgBtn" onclick="generateImage()">
+            <div class="bin"><span id="imgBtnIcon">✨</span><span id="imgBtnTxt">Generate Image</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ IMAGE TO IMAGE ══ -->
+    <div id="pg-i2i" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Image <span>Editor</span></h1>
+        <p class="psub">Upload any image, describe changes, get a new one</p>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-left">
+          <div class="card">
+            <span class="clabel">Source Image</span>
+            <div class="dz" id="i2iDz" onclick="document.getElementById('i2iFi').click()"
+              ondragover="event.preventDefault();this.classList.add('dov')"
+              ondragleave="this.classList.remove('dov')" ondrop="doDropI2I(event)">
+              <div class="dicon">📤</div><div class="dtitle">Drop image here</div>
+              <div class="dsub">or tap to browse</div>
+              <div class="fmts"><span class="fmt">JPG</span><span class="fmt">PNG</span><span class="fmt">WEBP</span></div>
+            </div>
+            <div class="iprev" id="i2iIprev"><img id="i2iPi" src="" alt=""/>
+              <div class="iov"><button class="rmbtn" onclick="rmI2I(event)">✕ Remove</button></div>
+            </div>
+            <input type="file" id="i2iFi" accept="image/*" onchange="onI2IFile(event)" style="display:none"/>
+            <span class="clabel">Describe changes</span>
+            <div class="pwrap"><textarea id="i2iPrompt" placeholder="e.g. 'Make it a painting', 'Add neon lights', 'Change to night'" rows="3"></textarea></div>
+            <button class="enhance-btn" onclick="enhancePrompt('i2iPrompt','i2i')">✨ Auto-Enhance</button>
+            <span class="clabel">Negative Prompt</span>
+            <div class="pwrap"><textarea id="i2iNeg" placeholder="blurry, bad quality..." rows="2"></textarea></div>
+          </div>
+          <div class="gen-loading" id="i2iLoading" style="display:none;"><div class="loader-ring"></div><p>Transforming image...</p><small>15–30 seconds</small></div>
+          <div class="img-result" id="i2iResult" style="display:none;">
+            <div class="img-fs-wrap" onclick="openFS('i2iOut')"><img id="i2iOut" src="" alt=""/><div class="fs-hint">🔍 Tap to zoom</div></div>
+            <div class="img-actions">
+              <button class="oab p" onclick="downloadI2I()">⬇ Save</button>
+              <button class="oab" onclick="copyI2I()">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="card settings-card">
+          <div class="sg">
+            <div class="srow"><span class="clabel">Change Strength</span><span class="sval" id="i2iStr">75%</span></div>
+            <input type="range" min="10" max="100" value="75" step="5" oninput="document.getElementById('i2iStr').textContent=this.value+'%'">
+            <small style="color:var(--muted);font-size:.7rem;">Low = subtle · High = dramatic</small>
+          </div>
+          <div class="sg"><span class="clabel">Output Style</span><div class="g2">
+            <div class="sopt on" onclick="pick(this,'i2is')">Keep Style</div>
+            <div class="sopt" onclick="pick(this,'i2is')">Anime</div>
+            <div class="sopt" onclick="pick(this,'i2is')">Cinematic</div>
+            <div class="sopt" onclick="pick(this,'i2is')">Painting</div>
+          </div></div>
+          <button class="gbtn" id="i2iBtn" onclick="generateI2I()">
+            <div class="bin"><span id="i2iBtnIcon">🔄</span><span id="i2iBtnTxt">Transform Image</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VIDEO GEN ══ -->
+    <div id="pg-video" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Video <span>Generator</span></h1>
+        <p class="psub">Image → Video or Text → Video — Wan-2.1</p>
+      </div>
+      <div class="tabs">
+        <button class="tab on" id="ti2v" onclick="vidMode('i2v')">🖼️ Image → Video</button>
+        <button class="tab" id="tt2v" onclick="vidMode('t2v')">✍️ Text → Video</button>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-left">
+          <div class="card" id="vidUploadCard">
+            <span class="clabel">Source Image</span>
+            <div class="dz" id="dz" onclick="document.getElementById('vidFi').click()"
+              ondragover="event.preventDefault();this.classList.add('dov')"
+              ondragleave="this.classList.remove('dov')" ondrop="doDrop(event)">
+              <div class="dicon">📤</div><div class="dtitle">Drop image here</div>
+              <div class="dsub">or tap to browse</div>
+              <div class="fmts"><span class="fmt">JPG</span><span class="fmt">PNG</span><span class="fmt">WEBP</span></div>
+            </div>
+            <div class="iprev" id="vidIprev"><img id="vidPi" src="" alt=""/>
+              <div class="iov"><button class="rmbtn" onclick="rmVidImg(event)">✕ Remove</button></div>
+            </div>
+            <input type="file" id="vidFi" accept="image/*" onchange="onVidFile(event)" style="display:none"/>
+          </div>
+          <div class="card">
+            <span class="clabel">Motion Prompt</span>
+            <div class="pwrap"><textarea id="vidPrompt" placeholder="Describe motion... e.g. 'slow cinematic zoom, dramatic lighting, dust floating'" rows="3"></textarea></div>
+            <button class="enhance-btn" onclick="enhancePrompt('vidPrompt','vid')">✨ Auto-Enhance</button>
+            <div class="chips">
+              <span class="chip" onclick="addTo('vidPrompt','slow cinematic zoom')">+ slow zoom</span>
+              <span class="chip" onclick="addTo('vidPrompt','dramatic lighting')">+ dramatic</span>
+              <span class="chip" onclick="addTo('vidPrompt','4K smooth motion')">+ 4K</span>
+            </div>
+            <span class="clabel">Negative Prompt</span>
+            <div class="pwrap"><textarea id="vidNeg" placeholder="shaky, blurry, low quality..." rows="2"></textarea></div>
+          </div>
+          <div class="gen-loading" id="vidLoading" style="display:none;"><div class="loader-ring"></div><p id="vidLoadTxt">Generating video...</p><small>1–3 minutes</small></div>
+          <div class="vid-result" id="vidResult" style="display:none;">
+            <video id="vidOut" controls autoplay loop></video>
+            <div class="img-actions">
+              <button class="oab p" onclick="downloadVid()">⬇ Save</button>
+              <button class="oab" onclick="showT('Share coming soon')">↗ Share</button>
+            </div>
+          </div>
+        </div>
+        <div class="card settings-card">
+          <div class="sg">
+            <div class="srow"><span class="clabel">Duration</span><span class="sval" id="durV">5s</span></div>
+            <input type="range" min="3" max="10" value="5" step="1" oninput="document.getElementById('durV').textContent=this.value+'s'">
+          </div>
+          <div class="sg">
+            <div class="srow"><span class="clabel">Motion Strength</span><span class="sval" id="motV">Medium</span></div>
+            <input type="range" min="1" max="3" value="2" step="1" oninput="document.getElementById('motV').textContent=['','Low','Medium','High'][this.value]">
+          </div>
+          <div class="sg"><span class="clabel">Ratio</span><div class="g2">
+            <div class="sopt on" onclick="pick(this,'vr')">16:9</div>
+            <div class="sopt" onclick="pick(this,'vr')">9:16</div>
+            <div class="sopt" onclick="pick(this,'vr')">1:1</div>
+          </div></div>
+          <button class="gbtn" id="vidBtn" onclick="generateVideo()">
+            <div class="bin"><span id="vidBtnIcon">⚡</span><span id="vidBtnTxt">Generate Video</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VOICE STUDIO ══ -->
+    <div id="pg-voice" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Voice <span>Studio</span></h1>
+        <p class="psub">Clone your voice or generate voiceovers — free, no limits</p>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-left">
+          <!-- VOICE CLONE -->
+          <div class="card">
+            <span class="clabel">🎤 Clone Your Voice</span>
+            <p style="font-size:.82rem;color:var(--muted);line-height:1.6;">Upload 6+ seconds of yourself speaking clearly. VOXEN will clone your voice and use it for all generations.</p>
+            <div class="dz" id="voiceDz" onclick="document.getElementById('voiceFi').click()"
+              ondragover="event.preventDefault();this.classList.add('dov')"
+              ondragleave="this.classList.remove('dov')">
+              <div class="dicon">🎙️</div>
+              <div class="dtitle">Drop audio file here</div>
+              <div class="dsub">or tap to browse</div>
+              <div class="fmts"><span class="fmt">MP3</span><span class="fmt">WAV</span><span class="fmt">M4A</span></div>
+            </div>
+            <div class="voice-preview" id="voicePreview" style="display:none;">
+              <audio id="voiceAudio" controls style="width:100%;border-radius:10px;"></audio>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <button class="oab p" onclick="cloneVoice()">🎙️ Clone This Voice</button>
+                <button class="oab" onclick="rmVoice()">✕ Remove</button>
+              </div>
+            </div>
+            <input type="file" id="voiceFi" accept="audio/*" onchange="onVoiceFile(event)" style="display:none"/>
+            <div class="clone-status" id="cloneStatus" style="display:none;">
+              <div class="loader-ring" style="width:30px;height:30px;border-width:2px;"></div>
+              <span>Cloning voice... this takes ~30 seconds</span>
+            </div>
+            <div class="clone-success" id="cloneSuccess" style="display:none;">
+              ✅ Voice cloned! Select "MY VOICE" below to use it.
+            </div>
+          </div>
+
+          <!-- SCRIPT INPUT -->
+          <div class="card">
+            <span class="clabel">📝 Your Script</span>
+            <div class="pwrap"><textarea id="voiceScript" placeholder="Paste your full script here... VOXEN will convert it to speech in your chosen voice style." rows="8"></textarea></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span class="clabel" style="margin:0;">Characters: <span id="scriptLen" style="color:var(--accent);">0</span></span>
+              <span style="font-size:.72rem;color:var(--muted);">~<span id="scriptDur">0</span> seconds of audio</span>
+            </div>
+            <textarea id="voiceScript" placeholder="Paste your full script here..." rows="8" oninput="updateScriptStats(this)" style="display:none;"></textarea>
+          </div>
+
+          <!-- AUDIO OUTPUT -->
+          <div class="gen-loading" id="voiceLoading" style="display:none;"><div class="loader-ring"></div><p id="voiceLoadTxt">Generating voiceover...</p><small>Usually 20–60 seconds</small></div>
+          <div class="card" id="voiceResult" style="display:none;">
+            <span class="clabel">✅ Your Voiceover</span>
+            <audio id="audioOut" controls style="width:100%;border-radius:10px;"></audio>
+            <div class="img-actions" style="margin-top:8px;">
+              <button class="oab p" onclick="downloadAudio()">⬇ Download MP3</button>
+              <button class="oab" onclick="showT('Share coming soon')">↗ Share</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VOICE SETTINGS -->
+        <div class="card settings-card">
+          <span class="clabel">🎙️ Choose Voice Style</span>
+          <div class="voice-styles">
+            <div class="vstyle on" onclick="pickVoice(this,'skelly')" data-voice="skelly">
+              <div class="vs-icon">💀</div>
+              <div class="vs-info"><strong>THE SKELLY</strong><small>Calm, deep, slightly roasting</small></div>
+            </div>
+            <div class="vstyle" onclick="pickVoice(this,'nofilter')" data-voice="nofilter">
+              <div class="vs-icon">🔥</div>
+              <div class="vs-info"><strong>NO FILTER</strong><small>Raw, unfiltered, zero chill</small></div>
+            </div>
+            <div class="vstyle" onclick="pickVoice(this,'deadserious')" data-voice="deadserious">
+              <div class="vs-icon">🧊</div>
+              <div class="vs-info"><strong>DEAD SERIOUS</strong><small>Cold, monotone, devastating</small></div>
+            </div>
+            <div class="vstyle" onclick="pickVoice(this,'softtoxic')" data-voice="softtoxic">
+              <div class="vs-icon">🩷</div>
+              <div class="vs-info"><strong>SOFT TOXIC</strong><small>Sweet voice, brutal words</small></div>
+            </div>
+            <div class="vstyle" onclick="pickVoice(this,'hypebeast')" data-voice="hypebeast">
+              <div class="vs-icon">⚡</div>
+              <div class="vs-info"><strong>HYPE BEAST</strong><small>High energy, fast, punchy</small></div>
+            </div>
+            <div class="vstyle" id="myVoiceStyle" onclick="pickVoice(this,'myvoice')" data-voice="myvoice" style="opacity:.5;pointer-events:none;">
+              <div class="vs-icon">🎤</div>
+              <div class="vs-info"><strong>MY VOICE</strong><small>Clone voice above first</small></div>
+            </div>
+          </div>
+          <div class="sg" style="margin-top:8px;">
+            <div class="srow"><span class="clabel">Speed</span><span class="sval" id="voiceSpeed">Normal</span></div>
+            <input type="range" min="1" max="3" value="2" step="1" oninput="document.getElementById('voiceSpeed').textContent=['','Slow','Normal','Fast'][this.value]">
+          </div>
+          <button class="gbtn" id="voiceBtn" onclick="generateVoice()">
+            <div class="bin"><span id="voiceBtnIcon">🎙️</span><span id="voiceBtnTxt">Generate Voiceover</span></div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROMPT BUILDER ══ -->
+    <div id="pg-builder" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Prompt <span>Builder</span></h1>
+        <p class="psub">Pick your category, mood and style — get a perfect prompt instantly</p>
+      </div>
+
+      <div class="builder-wrap">
+        <!-- STEP 1: CATEGORY -->
+        <div class="card builder-step">
+          <div class="step-num">01</div>
+          <span class="clabel">Pick Content Category</span>
+          <div class="cat-grid">
+            <div class="cat on" onclick="pickCat(this,'skeleton')" data-cat="skeleton"><span>💀</span><small>Ick Files</small></div>
+            <div class="cat" onclick="pickCat(this,'puppy')" data-cat="puppy"><span>🐶</span><small>Aurevia</small></div>
+            <div class="cat" onclick="pickCat(this,'historical')" data-cat="historical"><span>🏛️</span><small>Grand Epoch</small></div>
+            <div class="cat" onclick="pickCat(this,'portrait')" data-cat="portrait"><span>👤</span><small>Portrait</small></div>
+            <div class="cat" onclick="pickCat(this,'cinematic')" data-cat="cinematic"><span>🎬</span><small>Cinematic</small></div>
+            <div class="cat" onclick="pickCat(this,'scifi')" data-cat="scifi"><span>🚀</span><small>Sci-Fi</small></div>
+            <div class="cat" onclick="pickCat(this,'anime')" data-cat="anime"><span>🎌</span><small>Anime</small></div>
+            <div class="cat" onclick="pickCat(this,'horror')" data-cat="horror"><span>👻</span><small>Horror</small></div>
+            <div class="cat" onclick="pickCat(this,'nature')" data-cat="nature"><span>🌿</span><small>Nature</small></div>
+            <div class="cat" onclick="pickCat(this,'urban')" data-cat="urban"><span>🏙️</span><small>Urban</small></div>
+            <div class="cat" onclick="pickCat(this,'abstract')" data-cat="abstract"><span>✨</span><small>Abstract</small></div>
+            <div class="cat" onclick="pickCat(this,'character')" data-cat="character"><span>🎭</span><small>Character</small></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: MOOD -->
+        <div class="card builder-step">
+          <div class="step-num">02</div>
+          <span class="clabel">Pick Mood / Emotion</span>
+          <div class="mood-grid" id="moodGrid"></div>
+        </div>
+
+        <!-- STEP 3: SCENE -->
+        <div class="card builder-step">
+          <div class="step-num">03</div>
+          <span class="clabel">Pick Scene / Action</span>
+          <div class="scene-grid" id="sceneGrid"></div>
+        </div>
+
+        <!-- STEP 4: OUTPUT TYPE -->
+        <div class="card builder-step">
+          <div class="step-num">04</div>
+          <span class="clabel">Output Type</span>
+          <div class="g2">
+            <div class="sopt on" onclick="pick(this,'bt')">🖼️ Image</div>
+            <div class="sopt" onclick="pick(this,'bt')">🎬 Video</div>
+          </div>
+        </div>
+
+        <!-- GENERATED PROMPT -->
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span class="clabel">Generated Prompt</span>
+            <button class="oab" style="flex:none;padding:6px 14px;" onclick="buildPrompt()">⚡ Build Prompt</button>
+          </div>
+          <div class="prompt-output" id="promptOutput">
+            Click "Build Prompt" to generate your perfect prompt 👆
+          </div>
+          <div class="img-actions" id="promptActions" style="display:none;">
+            <button class="oab p" onclick="copyBuiltPrompt()">📋 Copy Prompt</button>
+            <button class="oab" onclick="sendToImage()">🖼️ → Image Gen</button>
+            <button class="oab" onclick="sendToVideo()">🎬 → Video Gen</button>
+            <button class="oab" onclick="sendToVoice()">🎙️ → Voice</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ HISTORY ══ -->
+    <div id="pg-history" class="page">
+      <div class="pg-hero">
+        <h1 class="ptitle">Prompt <span>History</span></h1>
+        <p class="psub">Your last 20 prompts — tap to reuse</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span class="clabel">Saved Prompts</span>
+          <button class="oab" style="flex:none;padding:6px 14px;" onclick="clearHistory()">🗑 Clear all</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="bnav">
+    <button class="bni on" id="bn0" onclick="goPage('chat',null,0)"><span class="bi">💬</span>Chat</button>
+    <button class="bni" id="bn1" onclick="goPage('image',null,1)"><span class="bi">🖼️</span>Image</button>
+    <button class="bni" id="bn2" onclick="goPage('video',null,2)"><span class="bi">🎬</span>Video</button>
+    <button class="bni" id="bn3" onclick="goPage('voice',null,3)"><span class="bi">🎙️</span>Voice</button>
+    <button class="bni" id="bn4" onclick="goPage('builder',null,4)"><span class="bi">🧠</span>Build</button>
+  </nav>
+
+</div>
+
+<!-- FULLSCREEN -->
+<div class="fs-overlay" id="fsOverlay" onclick="closeFS()">
+  <img id="fsImg" src="" alt=""/>
+  <button class="fs-close" onclick="closeFS()">✕</button>
+  <button class="fs-dl" onclick="event.stopPropagation();dlFS()">⬇ Download</button>
+</div>
+
+<div class="toast" id="tst"></div>
+<script src="app.js"></script>
+</body>
+</html>
